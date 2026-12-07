@@ -4,11 +4,11 @@ namespace DryCleaning.Domain.Enums;
 public enum OrderStatus
 {
     /// <summary>Изделие принято</summary>
-    Received,
+    Received = 0,
 
     /// <summary>Изделие в обработке</summary>
-    InProgress,
+    InProgress = 1,
 
     /// <summary>Заказ выполнен</summary>
-    Completed
+    Completed = 2
 }
