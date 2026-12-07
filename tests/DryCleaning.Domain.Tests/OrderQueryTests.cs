@@ -45,7 +45,7 @@ public sealed class OrderQueryTests(DataSeeder data) : IClassFixture<DataSeeder>
     public void FindsCustomersWithLongestOrdersByFullName()
     {
         var longestProcessingTime = data.Orders.Max(order => order.ProcessingDays);
-        StringComparer nameComparer = StringComparer.Create(CultureInfo.GetCultureInfo("ru-RU"), ignoreCase: true);
+        var nameComparer = StringComparer.Create(CultureInfo.GetCultureInfo("ru-RU"), ignoreCase: true);
 
         IEnumerable<Customer> customers = data.Orders
             .Where(order => order.ProcessingDays == longestProcessingTime)
