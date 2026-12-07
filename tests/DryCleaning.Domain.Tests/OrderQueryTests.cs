@@ -55,4 +55,51 @@ public sealed class OrderQueryTests(DataSeeder data) : IClassFixture<DataSeeder>
 
         Assert.Equal([4, 1], customers.Select(customer => customer.Id));
     }
+
+    /// <summary>Проверяет пятёрки наиболее и наименее популярных категорий за год</summary>
+    [Fact]
+    public void RanksFiveMostAndLeastPopularCategoriesOverLastYear()
+    {
+        var reportDate = new DateOnly(2026, 11, 30);
+        DateOnly yearStart = reportDate.AddYears(-1);
+        ILookup<int, Order> ordersByCategory = data.Orders
+            .Where(order => order.ReceivedOn >= yearStart && order.ReceivedOn <= reportDate)
+            .ToLookup(order => order.Item.Category.Id);
+
+        IEnumerable<(ItemCategory Category, int OrderCount)> popularity = data.Categories
+            .Select(category => (Category: category, OrderCount: ordersByCategory[category.Id].Count()));
+
+        IEnumerable<(int CategoryId, int OrderCount)> mostPopular = popularity
+            .OrderByDescending(entry => entry.OrderCount)
+            .ThenBy(entry => entry.Category.Id)
+            .Take(5)
+            .Select(entry => (entry.Category.Id, entry.OrderCount));
+
+        IEnumerable<(int CategoryId, int OrderCount)> leastPopular = popularity
+            .OrderBy(entry => entry.OrderCount)
+            .ThenBy(entry => entry.Category.Id)
+            .Take(5)
+            .Select(entry => (entry.Category.Id, entry.OrderCount));
+
+        Assert.Equal([(1, 4), (3, 4), (2, 3), (5, 3), (6, 3)], mostPopular);
+        Assert.Equal([(10, 0), (9, 1), (4, 2), (7, 2), (8, 2)], leastPopular);
+    }
+
+    /// <summary>Проверяет клиента с наибольшей суммой по выполненным заказам за всё время</summary>
+    [Fact]
+    public void FindsCustomerWithHighestSpending()
+    {
+        (Customer Customer, decimal TotalSpent) highestSpending = data.Orders
+            .Where(order => order.Status == OrderStatus.Completed)
+            .GroupBy(order => order.Customer.Id)
+            .Select(group => (
+                Customer: group.First().Customer,
+                TotalSpent: group.Sum(order => order.Item.Category.CleaningPrice)))
+            .OrderByDescending(entry => entry.TotalSpent)
+            .ThenBy(entry => entry.Customer.Id)
+            .First();
+
+        Assert.Equal(6, highestSpending.Customer.Id);
+        Assert.Equal(18850m, highestSpending.TotalSpent);
+    }
 }
