@@ -1,0 +1,23 @@
+name: Dry Cleaning Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore packages
+        run: dotnet restore DryCleaning.slnx
+      - name: Check formatting
+        run: dotnet format DryCleaning.slnx --no-restore --verify-no-changes
+      - name: Run unit tests
+        run: dotnet test --solution DryCleaning.slnx --configuration Release --no-restore
