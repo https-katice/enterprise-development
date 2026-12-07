@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DryCleaning.Domain/DryCleaning.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DryCleaning.Domain.Tests/DryCleaning.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
