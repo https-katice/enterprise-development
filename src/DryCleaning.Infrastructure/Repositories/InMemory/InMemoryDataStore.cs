@@ -1,7 +1,7 @@
 using DryCleaning.Domain.Data;
 using DryCleaning.Domain.Entities;
 
-namespace DryCleaning.Infrastructure.Repositories;
+namespace DryCleaning.Infrastructure.Repositories.InMemory;
 
 /// <summary>Единое хранилище данных химчистки в памяти</summary>
 /// <param name="seeder">Начальный набор данных</param>

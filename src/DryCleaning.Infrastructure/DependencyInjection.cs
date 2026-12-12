@@ -1,6 +1,6 @@
 using DryCleaning.Domain.Data;
 using DryCleaning.Domain.Interfaces;
-using DryCleaning.Infrastructure.Repositories;
+using DryCleaning.Infrastructure.Repositories.InMemory;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DryCleaning.Infrastructure;

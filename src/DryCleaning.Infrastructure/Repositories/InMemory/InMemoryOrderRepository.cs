@@ -1,7 +1,7 @@
 using DryCleaning.Domain.Entities;
 using DryCleaning.Domain.Interfaces;
 
-namespace DryCleaning.Infrastructure.Repositories;
+namespace DryCleaning.Infrastructure.Repositories.InMemory;
 
 /// <summary>Реализация репозитория заказов в памяти</summary>
 /// <param name="store">Единое хранилище данных в памяти</param>
