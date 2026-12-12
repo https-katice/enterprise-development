@@ -4,7 +4,6 @@
     <Project Path="src/DryCleaning.AppHost/DryCleaning.AppHost.csproj" />
     <Project Path="src/DryCleaning.Application/DryCleaning.Application.csproj" />
     <Project Path="src/DryCleaning.Contracts/DryCleaning.Contracts.csproj" />
-    <Project Path="src/DryCleaning.DataGenerator/DryCleaning.DataGenerator.csproj" />
     <Project Path="src/DryCleaning.Domain/DryCleaning.Domain.csproj" />
     <Project Path="src/DryCleaning.Infrastructure/DryCleaning.Infrastructure.csproj" />
     <Project Path="src/DryCleaning.ServiceDefaults/DryCleaning.ServiceDefaults.csproj" />
