@@ -2,6 +2,7 @@ using DryCleaning.Application;
 using DryCleaning.Infrastructure;
 using DryCleaning.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using DryCleaning.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -1,4 +1,5 @@
 using DryCleaning.DataGenerator;
+using DryCleaning.ServiceDefaults;
 
 var builder = Host.CreateApplicationBuilder(args);
 
