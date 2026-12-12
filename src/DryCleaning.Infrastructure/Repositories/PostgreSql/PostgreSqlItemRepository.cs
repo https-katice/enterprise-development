@@ -66,7 +66,7 @@ public sealed class PostgreSqlItemRepository(DryCleaningDbContext dbContext) : I
             item.Name,
             item.Material
         });
-        existing.Category = trackedCategory;
+        dbContext.Entry(existing).Reference(i => i.Category).CurrentValue = trackedCategory;
 
         await dbContext.SaveChangesAsync(cancellationToken);
         return true;

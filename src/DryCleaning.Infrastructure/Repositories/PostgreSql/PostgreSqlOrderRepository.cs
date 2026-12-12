@@ -83,8 +83,8 @@ public sealed class PostgreSqlOrderRepository(DryCleaningDbContext dbContext) : 
             order.ProcessingDays,
             order.Status
         });
-        existing.Customer = trackedCustomer;
-        existing.Item = trackedItem;
+        dbContext.Entry(existing).Reference(o => o.Customer).CurrentValue = trackedCustomer;
+        dbContext.Entry(existing).Reference(o => o.Item).CurrentValue = trackedItem;
 
         await dbContext.SaveChangesAsync(cancellationToken);
         return true;

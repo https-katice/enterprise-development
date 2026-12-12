@@ -1,15 +1,30 @@
 using DryCleaning.Application;
 using DryCleaning.Infrastructure;
+using DryCleaning.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-builder.Services.AddInMemoryInfrastructure();
+var connectionString = builder.Configuration.GetConnectionString("drycleaningdb")
+    ?? throw new InvalidOperationException("Строка подключения 'drycleaningdb' не найдена.");
+
+builder.Services.AddPostgresInfrastructure(connectionString);
 builder.Services.AddApplication();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<DryCleaningDbContext>();
+    await DbInitializer.InitializeAsync(dbContext);
+}
+
+app.MapDefaultEndpoints();
 
 if (app.Environment.IsDevelopment())
 {
