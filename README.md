@@ -1,51 +1,22 @@
-## Лабораторная №2
+## Лабораторная №3
 
 Предметная область: **Химчистка**.
 
-### Архитектура проекта
+### Архитектура и новые компоненты
 
-Серверная часть реализована на базе **ASP.NET Core Web API (.NET 10)** с разделением на слои:
+Проект переведён на реляционную СУБД **PostgreSQL** с использованием **Entity Framework Core** и оркестрацией через **.NET Aspire**:
 
-* **`DryCleaning.Domain`** — сущности предметной области, `DataSeeder` и интерфейсы репозиториев.
-* **`DryCleaning.Contracts`** — DTO-модели запросов и ответов с валидацией.
-* **`DryCleaning.Application`** — интерфейсы и реализации сервисов (CRUD и аналитика).
-* **`DryCleaning.Infrastructure`** — потокобезопасное хранилище данных в памяти (`InMemoryDataStore`) на основе `DataSeeder` и реализации репозиториев.
-* **`DryCleaning.Api`** — REST-контроллеры и интерактивная документация OpenAPI / Swagger UI.
+* **`DryCleaning.Infrastructure`** — добавлены `DryCleaningDbContext`, конфигурации сущностей (`IEntityTypeConfiguration<T>`), миграции EF Core (`Migrations/`) и реализации репозиториев для PostgreSQL (`PostgreSql...Repository`) с сохранением старой реализации `InMemory`.
+* **`DryCleaning.ServiceDefaults`** — общие настройки телеметрии (OpenTelemetry), проверок работоспособности (Health Checks) и отказоустойчивости HTTP-клиентов.
+* **`DryCleaning.AppHost`** — оркестратор **.NET Aspire**, автоматически запускающий контейнер **PostgreSQL**, веб-сервер `DryCleaning.Api` и фоновый сервис генерации данных.
+* **`DryCleaning.DataGenerator`** — сервис автоматического наполнения базы данных реалистичными тестовыми записями на русском языке с помощью библиотеки **Bogus** через REST API.
 
-### Реализованный функционал
+### Запуск проекта через .NET Aspire
 
-#### 1. CRUD-операции
-
-Для всех основных сущностей химчистки (`Categories`, `Customers`, `Items`, `Orders`) реализованы стандартные операции:
-
-| Метод | Маршрут | Описание |
-| :--- | :--- | :--- |
-| `GET` | `/api/{entity}` | Получение всех записей |
-| `GET` | `/api/{entity}/{id}` | Получение записи по идентификатору |
-| `POST` | `/api/{entity}` | Создание новой записи |
-| `PUT` | `/api/{entity}/{id}` | Обновление существующей записи |
-| `DELETE` | `/api/{entity}/{id}` | Удаление записи |
-
-#### 2. Аналитические запросы
-
-Отдельный контроллер `AnalyticsController` (`/api/Analytics`) реализует аналитические выборки с использованием LINQ:
-
-* `GET /api/Analytics/in-progress-orders` — получение заказов в обработке с сортировкой по дате приёма.
-* `GET /api/Analytics/top-customers` — получение топ-5 клиентов по количеству сданных изделий за выбранный период.
-* `GET /api/Analytics/longest-orders-customers` — получение клиентов с максимальным сроком обработки заказа, упорядоченных по ФИО.
-* `GET /api/Analytics/category-popularity` — получение топ-5 наиболее и наименее популярных категорий изделий за последний год.
-* `GET /api/Analytics/top-spender` — получение клиента с наибольшей суммой расходов по выполненным заказам за всё время.
-
-### Запуск проекта
-
-Запуск тестов:
+Для запуска требуется установленный **.NET SDK 10** и запущенный **Docker Desktop**.
 
 ```bash
-dotnet test DryCleaning.slnx
+dotnet run --project src/DryCleaning.AppHost
 ```
 
-Запуск веб-сервера:
-
-```bash
-dotnet run --project src/DryCleaning.Api
-```
+После запуска откроется панель управления **Aspire Dashboard**, откуда доступны логи всех сервисов и веб-интерфейс **Swagger UI** (`/swagger`).
