@@ -1,10 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/DryCleaning.Api/DryCleaning.Api.csproj" />
+    <Project Path="src/DryCleaning.AppHost/DryCleaning.AppHost.csproj" />
     <Project Path="src/DryCleaning.Application/DryCleaning.Application.csproj" />
     <Project Path="src/DryCleaning.Contracts/DryCleaning.Contracts.csproj" />
+    <Project Path="src/DryCleaning.DataGenerator/DryCleaning.DataGenerator.csproj" />
     <Project Path="src/DryCleaning.Domain/DryCleaning.Domain.csproj" />
     <Project Path="src/DryCleaning.Infrastructure/DryCleaning.Infrastructure.csproj" />
+    <Project Path="src/DryCleaning.ServiceDefaults/DryCleaning.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DryCleaning.Domain.Tests/DryCleaning.Domain.Tests.csproj" />
