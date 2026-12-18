@@ -1,3 +1,4 @@
+using DryCleaning.Domain.Data;
 using DryCleaning.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -39,5 +40,17 @@ public sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
             .HasForeignKey("item_id")
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired();
+
+        var seeder = new DataSeeder();
+        builder.HasData(seeder.Orders.Select(o => new
+        {
+            o.Id,
+            o.ReceivedOn,
+            o.ProcessingDays,
+            o.Status,
+            customer_id = o.Customer.Id,
+            item_id = o.Item.Id
+        }));
+
     }
 }

@@ -29,15 +29,10 @@ public static class DependencyInjection
 
     /// <summary>Добавляет контекст базы данных PostgreSQL и EF-репозитории</summary>
     /// <param name="services">Коллекция сервисов DI</param>
-    /// <param name="connectionString">Строка подключения к PostgreSQL</param>
     /// <returns>Обновлённая коллекция сервисов</returns>
     public static IServiceCollection AddPostgresInfrastructure(
-        this IServiceCollection services,
-        string connectionString)
+        this IServiceCollection services)
     {
-        services.AddDbContext<DryCleaningDbContext>(options =>
-            options.UseNpgsql(connectionString));
-
         services.AddScoped<ICustomerRepository, PostgreSqlCustomerRepository>();
         services.AddScoped<ICategoryRepository, PostgreSqlCategoryRepository>();
         services.AddScoped<IItemRepository, PostgreSqlItemRepository>();

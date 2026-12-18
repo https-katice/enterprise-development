@@ -10,7 +10,10 @@ public sealed class DryCleaningDbContextFactory : IDesignTimeDbContextFactory<Dr
     public DryCleaningDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<DryCleaningDbContext>();
-        optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=drycleaningdb;Username=postgres;Password=postgres");
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__drycleaningdb")
+            ?? throw new InvalidOperationException("Строка подключения 'drycleaningdb' не задана");
+
+        optionsBuilder.UseNpgsql(connectionString);
 
         return new DryCleaningDbContext(optionsBuilder.Options);
     }

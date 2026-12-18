@@ -1,3 +1,4 @@
+using DryCleaning.Domain.Data;
 using DryCleaning.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -24,5 +25,8 @@ public sealed class CustomerConfiguration : IEntityTypeConfiguration<Customer>
             .HasColumnName("phone_number")
             .HasMaxLength(30)
             .IsRequired();
+
+        var seeder = new DataSeeder();
+        builder.HasData(seeder.Customers);
     }
 }

@@ -1,4 +1,5 @@
 using DryCleaning.Domain.Entities;
+using DryCleaning.Domain.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -30,5 +31,14 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
             .HasForeignKey("category_id")
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired();
+
+        var seeder = new DataSeeder();
+        builder.HasData(seeder.Items.Select(i => new
+        {
+            i.Id,
+            i.Name,
+            i.Material,
+            category_id = i.Category.Id
+        }));
     }
 }

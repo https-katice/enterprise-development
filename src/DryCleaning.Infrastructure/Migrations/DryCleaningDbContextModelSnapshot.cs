@@ -46,6 +46,68 @@ namespace DryCleaning.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("customers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FullName = "Мельникова Анна Игоревна",
+                            PhoneNumber = "+79000000011"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FullName = "Власов Илья Павлович",
+                            PhoneNumber = "+79000000012"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            FullName = "Зайцева Мария Олеговна",
+                            PhoneNumber = "+79000000013"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            FullName = "Абрамов Сергей Петрович",
+                            PhoneNumber = "+79000000014"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            FullName = "Соколов Андрей Денисович",
+                            PhoneNumber = "+79000000015"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            FullName = "Лебедева Ольга Викторовна",
+                            PhoneNumber = "+79000000016"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            FullName = "Кузнецов Михаил Александрович",
+                            PhoneNumber = "+79000000017"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            FullName = "Павлова Дарья Романовна",
+                            PhoneNumber = "+79000000018"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            FullName = "Васильев Павел Алексеевич",
+                            PhoneNumber = "+79000000019"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            FullName = "Фёдорова Елена Николаевна",
+                            PhoneNumber = "+79000000020"
+                        });
                 });
 
             modelBuilder.Entity("DryCleaning.Domain.Entities.Item", b =>
@@ -77,6 +139,204 @@ namespace DryCleaning.Infrastructure.Migrations
                     b.HasIndex("category_id");
 
                     b.ToTable("items", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Material = "Шерсть",
+                            Name = "Пальто прямого кроя",
+                            category_id = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Material = "Полиэстер",
+                            Name = "Куртка демисезонная",
+                            category_id = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Material = "Хлопок",
+                            Name = "Сорочка офисная",
+                            category_id = 5
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Material = "Кашемир",
+                            Name = "Пальто шерстяное",
+                            category_id = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Material = "Шерсть",
+                            Name = "Костюм классический",
+                            category_id = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Material = "Нейлон",
+                            Name = "Ветровка",
+                            category_id = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Material = "Шерсть",
+                            Name = "Костюм деловой",
+                            category_id = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Material = "Шёлк",
+                            Name = "Платье вечернее",
+                            category_id = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Material = "Овчина",
+                            Name = "Дублёнка короткая",
+                            category_id = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Material = "Драп",
+                            Name = "Пальто зимнее",
+                            category_id = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Material = "Шерсть",
+                            Name = "Пальто двубортное",
+                            category_id = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Material = "Полиэстер",
+                            Name = "Куртка стёганая",
+                            category_id = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Material = "Лён",
+                            Name = "Костюм льняной",
+                            category_id = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Material = "Хлопок",
+                            Name = "Рубашка белая",
+                            category_id = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Material = "Вискоза",
+                            Name = "Платье коктейльное",
+                            category_id = 4
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Material = "Лён",
+                            Name = "Рубашка повседневная",
+                            category_id = 5
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Material = "Полиамид",
+                            Name = "Пуховик детский",
+                            category_id = 8
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Material = "Полиэстер",
+                            Name = "Шторы в гостиную",
+                            category_id = 7
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Material = "Хлопок",
+                            Name = "Шторы бархатные",
+                            category_id = 7
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Material = "Шерсть",
+                            Name = "Ковёр для гостиной",
+                            category_id = 6
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Material = "Шерсть",
+                            Name = "Ковёр с длинным ворсом",
+                            category_id = 6
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Material = "Вискоза",
+                            Name = "Платье трикотажное",
+                            category_id = 4
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Material = "Мех норки",
+                            Name = "Шуба короткая",
+                            category_id = 10
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Material = "Мех лисы",
+                            Name = "Жилет меховой",
+                            category_id = 10
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Material = "Шерсть",
+                            Name = "Ковёр прикроватный",
+                            category_id = 6
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Material = "Полиэстер",
+                            Name = "Куртка спортивная",
+                            category_id = 2
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Material = "Хлопок",
+                            Name = "Костюм школьный",
+                            category_id = 3
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Material = "Полиэстер",
+                            Name = "Пуховик удлинённый",
+                            category_id = 8
+                        });
                 });
 
             modelBuilder.Entity("DryCleaning.Domain.Entities.ItemCategory", b =>
@@ -144,6 +404,260 @@ namespace DryCleaning.Infrastructure.Migrations
                     b.HasIndex("item_id");
 
                     b.ToTable("orders", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2026, 11, 24),
+                            Status = 1,
+                            customer_id = 1,
+                            item_id = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ProcessingDays = 4,
+                            ReceivedOn = new DateOnly(2026, 11, 1),
+                            Status = 2,
+                            customer_id = 2,
+                            item_id = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ProcessingDays = 2,
+                            ReceivedOn = new DateOnly(2026, 11, 7),
+                            Status = 2,
+                            customer_id = 1,
+                            item_id = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ProcessingDays = 3,
+                            ReceivedOn = new DateOnly(2026, 11, 12),
+                            Status = 2,
+                            customer_id = 3,
+                            item_id = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ProcessingDays = 4,
+                            ReceivedOn = new DateOnly(2026, 11, 5),
+                            Status = 2,
+                            customer_id = 4,
+                            item_id = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ProcessingDays = 4,
+                            ReceivedOn = new DateOnly(2026, 11, 16),
+                            Status = 2,
+                            customer_id = 1,
+                            item_id = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2026, 11, 13),
+                            Status = 2,
+                            customer_id = 2,
+                            item_id = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ProcessingDays = 4,
+                            ReceivedOn = new DateOnly(2026, 11, 28),
+                            Status = 1,
+                            customer_id = 3,
+                            item_id = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ProcessingDays = 9,
+                            ReceivedOn = new DateOnly(2026, 11, 30),
+                            Status = 0,
+                            customer_id = 1,
+                            item_id = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2026, 11, 20),
+                            Status = 2,
+                            customer_id = 2,
+                            item_id = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ProcessingDays = 6,
+                            ReceivedOn = new DateOnly(2026, 11, 27),
+                            Status = 1,
+                            customer_id = 4,
+                            item_id = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2026, 11, 17),
+                            Status = 2,
+                            customer_id = 5,
+                            item_id = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ProcessingDays = 6,
+                            ReceivedOn = new DateOnly(2026, 11, 30),
+                            Status = 0,
+                            customer_id = 5,
+                            item_id = 13
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ProcessingDays = 2,
+                            ReceivedOn = new DateOnly(2026, 11, 19),
+                            Status = 2,
+                            customer_id = 6,
+                            item_id = 14
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ProcessingDays = 4,
+                            ReceivedOn = new DateOnly(2026, 11, 21),
+                            Status = 2,
+                            customer_id = 7,
+                            item_id = 15
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ProcessingDays = 3,
+                            ReceivedOn = new DateOnly(2026, 10, 10),
+                            Status = 2,
+                            customer_id = 8,
+                            item_id = 16
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ProcessingDays = 7,
+                            ReceivedOn = new DateOnly(2026, 9, 10),
+                            Status = 2,
+                            customer_id = 9,
+                            item_id = 17
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ProcessingDays = 7,
+                            ReceivedOn = new DateOnly(2026, 6, 5),
+                            Status = 2,
+                            customer_id = 10,
+                            item_id = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ProcessingDays = 14,
+                            ReceivedOn = new DateOnly(2026, 2, 12),
+                            Status = 2,
+                            customer_id = 1,
+                            item_id = 19
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ProcessingDays = 14,
+                            ReceivedOn = new DateOnly(2026, 1, 21),
+                            Status = 2,
+                            customer_id = 4,
+                            item_id = 20
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ProcessingDays = 9,
+                            ReceivedOn = new DateOnly(2025, 11, 30),
+                            Status = 2,
+                            customer_id = 6,
+                            item_id = 21
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2025, 11, 29),
+                            Status = 2,
+                            customer_id = 1,
+                            item_id = 22
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ProcessingDays = 10,
+                            ReceivedOn = new DateOnly(2025, 11, 12),
+                            Status = 2,
+                            customer_id = 6,
+                            item_id = 23
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ProcessingDays = 10,
+                            ReceivedOn = new DateOnly(2025, 9, 14),
+                            Status = 2,
+                            customer_id = 6,
+                            item_id = 24
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ProcessingDays = 14,
+                            ReceivedOn = new DateOnly(2026, 3, 10),
+                            Status = 2,
+                            customer_id = 4,
+                            item_id = 25
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ProcessingDays = 3,
+                            ReceivedOn = new DateOnly(2026, 12, 1),
+                            Status = 0,
+                            customer_id = 3,
+                            item_id = 26
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ProcessingDays = 5,
+                            ReceivedOn = new DateOnly(2026, 10, 31),
+                            Status = 2,
+                            customer_id = 2,
+                            item_id = 27
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ProcessingDays = 8,
+                            ReceivedOn = new DateOnly(2026, 11, 29),
+                            Status = 0,
+                            customer_id = 6,
+                            item_id = 28
+                        });
                 });
 
             modelBuilder.Entity("DryCleaning.Domain.Entities.Item", b =>

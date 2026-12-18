@@ -1,4 +1,5 @@
 using DryCleaning.Domain.Entities;
+using DryCleaning.Domain.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -29,5 +30,8 @@ public sealed class CategoryConfiguration : IEntityTypeConfiguration<ItemCategor
             .HasColumnName("cleaning_price")
             .HasPrecision(10, 2)
             .IsRequired();
+
+        var seeder = new DataSeeder();
+        builder.HasData(seeder.Categories);
     }
 }
